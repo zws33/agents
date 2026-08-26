@@ -20,9 +20,8 @@ This is a plugin repo, not a project repo. It defines reusable personas that can
 ## Structure
 
 ```
-.claude/commands/   ← slim activation stubs (frontmatter + @import + $ARGUMENTS)
+commands/           ← slim activation stubs (frontmatter + @import + $ARGUMENTS)
 .claude/skills/     ← full persona instructions (loaded on invocation)
-.gemini/skills/     ← synced Gemini CLI equivalents
 .claude-plugin/     ← plugin manifest
 foundation.md       ← global CLAUDE.md content (copy to ~/.claude/CLAUDE.md)
 ```
