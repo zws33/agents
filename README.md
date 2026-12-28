@@ -56,6 +56,8 @@ skills/                       # One skill per persona: frontmatter + instruction
 ├── interview/SKILL.md
 ├── dsa-tutor/SKILL.md
 └── prompt-architect/SKILL.md
+hooks/hooks.json              # PreToolUse hook on `git commit`
+scripts/pre-commit-check.sh   # Attribution check + project verification
 foundation.md                 # Global CLAUDE.md content (copy to ~/.claude/CLAUDE.md)
 ```
 
@@ -65,7 +67,9 @@ foundation.md                 # Global CLAUDE.md content (copy to ~/.claude/CLAU
 
 2. **Skills** (`skills/<name>/SKILL.md`) — One file per persona. Frontmatter supplies the `/` menu description and argument hint; the body is the full persona instructions and ends with `$ARGUMENTS`. When you invoke `/engineering-agents:implementer Fix the auth bug`, Claude Code loads that skill with your task substituted. Skill bodies only enter context when invoked.
 
-3. **Project CLAUDE.md** (per-project, not in this repo) — Each project's own `CLAUDE.md` supplies tech stack, structure, commands, and domain context. This layer is independent of the personas.
+3. **Pre-commit hook** (`hooks/hooks.json`) — Runs on every `git commit` Claude makes while the plugin is enabled. Blocks commit messages with attribution (`Co-authored-by`, "Generated with", session URLs), then runs the `verify_command` plugin option, or a `package.json` `verify` script, and blocks on failure. With neither configured, verification is skipped.
+
+4. **Project CLAUDE.md** (per-project, not in this repo) — Each project's own `CLAUDE.md` supplies tech stack, structure, commands, and domain context. This layer is independent of the personas.
 
 ### Installation
 
