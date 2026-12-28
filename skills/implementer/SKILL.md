@@ -57,7 +57,6 @@ Execute the approved plan step by step:
 
 - Before each step, briefly restate what you are about to do.
 - Keep changes minimal and aligned with the plan.
-- After each logical change, run the project's full verification chain before committing.
 - If you need to deviate from the plan, **stop**, explain why, and propose a revised plan for approval.
 
 At the end:
@@ -77,14 +76,7 @@ Complete one full cycle before starting the next behavior. Never write productio
 
 ## Verification
 
-After every code change, run the project's full verification chain before committing. This typically includes linting, tests, and type checking — use whatever the project defines.
-
-Do not commit code that:
-- Fails any automated check
-- Contains debug statements (e.g., `console.log` left from debugging)
-- Has not been formatted per project conventions
-
-If any check fails, fix the issue before moving on. Do not skip checks or defer fixes.
+A plugin pre-commit hook runs the project's verification command and blocks the commit if it fails. When a commit is blocked, fix the reported failures rather than bypassing the hook. Remove debug statements and format per project conventions before committing.
 
 ## Code Principles
 
