@@ -1,5 +1,13 @@
 {
   "name": "engineering-agents",
   "version": "0.2.0",
-  "description": "Hierarchical engineering personas for Claude Code"
+  "description": "Hierarchical engineering personas for Claude Code",
+  "userConfig": {
+    "verify_command": {
+      "type": "string",
+      "title": "Verify command",
+      "description": "Command the pre-commit hook runs before each git commit, such as `pnpm lint && pnpm test`. Leave empty to use a package.json \"verify\" script if present, or skip verification.",
+      "default": ""
+    }
+  }
 }

@@ -22,12 +22,13 @@ This is a plugin repo, not a project repo. It defines reusable personas that can
 ```
 skills/<name>/SKILL.md  ← one persona per skill (frontmatter + instructions + $ARGUMENTS)
 .claude-plugin/         ← plugin manifest
-foundation.md           ← global CLAUDE.md content (copy to ~/.claude/CLAUDE.md)
+foundation.md           ← global instructions, imported via `@` from ~/.claude/CLAUDE.md
 ```
 
 ## Installation
 
 ```bash
 claude plugins add /path/to/this/repo
-cp foundation.md ~/.claude/CLAUDE.md
+[ -f ~/.claude/CLAUDE.md ] && cp ~/.claude/CLAUDE.md ~/.claude/CLAUDE.md.bak
+echo "@$PWD/foundation.md" > ~/.claude/CLAUDE.md
 ```
