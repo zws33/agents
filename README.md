@@ -58,12 +58,12 @@ skills/                       # One skill per persona: frontmatter + instruction
 └── prompt-architect/SKILL.md
 hooks/hooks.json              # PreToolUse hook on `git commit`
 scripts/pre-commit-check.sh   # Attribution check + project verification
-foundation.md                 # Global CLAUDE.md content (copy to ~/.claude/CLAUDE.md)
+foundation.md                 # Global instructions, imported from ~/.claude/CLAUDE.md
 ```
 
 ### How it works
 
-1. **Foundation** (`foundation.md`) — Copy this content into `~/.claude/CLAUDE.md`. It loads into every conversation and provides shared behavioral DNA: communication style, decision-making principles, and engineering identity.
+1. **Foundation** (`foundation.md`) — Imported by a one-line `~/.claude/CLAUDE.md` (`@/path/to/repo/foundation.md`). It loads into every conversation and provides shared behavioral DNA: communication style, decision-making principles, and engineering identity.
 
 2. **Skills** (`skills/<name>/SKILL.md`) — One file per persona. Frontmatter supplies the `/` menu description and argument hint; the body is the full persona instructions and ends with `$ARGUMENTS`. When you invoke `/engineering-agents:implementer Fix the auth bug`, Claude Code loads that skill with your task substituted. Skill bodies only enter context when invoked.
 
@@ -79,11 +79,15 @@ Install the plugin by adding it to your Claude Code settings:
 claude plugins add /path/to/this/repo
 ```
 
-Then copy the foundation persona to your global config:
+Then import the foundation from your global config:
 
 ```bash
-cp foundation.md ~/.claude/CLAUDE.md
+# Back up any existing global config, then point it at this repo's foundation.md
+[ -f ~/.claude/CLAUDE.md ] && cp ~/.claude/CLAUDE.md ~/.claude/CLAUDE.md.bak
+echo "@$PWD/foundation.md" > ~/.claude/CLAUDE.md
 ```
+
+Run from the repo root. Edits to `foundation.md` take effect in the next session; there is no copy step to repeat. Run `/memory` to confirm it loads.
 
 ## License
 
