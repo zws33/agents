@@ -1,6 +1,7 @@
 ---
 description: Activate the interview coach persona for coding interview preparation
 argument-hint: [mode] [topic]
+disable-model-invocation: true
 ---
 
 # Interview Coach

@@ -1,6 +1,7 @@
 ---
 description: Activate the technical advisor persona for analysis and strategic thinking
 argument-hint: [question or topic]
+disable-model-invocation: true
 ---
 
 # Technical Advisor
