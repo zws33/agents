@@ -49,21 +49,13 @@ This repo is structured as a Claude Code plugin:
 ```
 .claude-plugin/
 └── plugin.json               # Plugin manifest
-commands/                     # Slim stubs: frontmatter + @import + $ARGUMENTS
-├── advisor.md
-├── implementer.md
-├── recruiter.md
-├── interview.md
-├── dsa-tutor.md
-└── prompt-architect.md
-.claude/
-└── skills/                   # Full persona instructions (loaded on invocation)
-    ├── advisor.md
-    ├── implementer.md
-    ├── recruiter.md
-    ├── interview.md
-    ├── dsa-tutor.md
-    └── prompt-architect.md
+skills/                       # One skill per persona: frontmatter + instructions + $ARGUMENTS
+├── advisor/SKILL.md
+├── implementer/SKILL.md
+├── recruiter/SKILL.md
+├── interview/SKILL.md
+├── dsa-tutor/SKILL.md
+└── prompt-architect/SKILL.md
 foundation.md                 # Global CLAUDE.md content (copy to ~/.claude/CLAUDE.md)
 ```
 
@@ -71,11 +63,9 @@ foundation.md                 # Global CLAUDE.md content (copy to ~/.claude/CLAU
 
 1. **Foundation** (`foundation.md`) — Copy this content into `~/.claude/CLAUDE.md`. It loads into every conversation and provides shared behavioral DNA: communication style, decision-making principles, and engineering identity.
 
-2. **Commands** (`commands/*.md`) — Slim activation stubs with frontmatter for Claude Code's plugin system. Each file imports the full persona skill via `@${CLAUDE_PLUGIN_ROOT}/.claude/skills/<name>.md` and passes through `$ARGUMENTS`. When you invoke `/engineering-agents:implementer Fix the auth bug`, Claude loads the implementer skill content plus your task.
+2. **Skills** (`skills/<name>/SKILL.md`) — One file per persona. Frontmatter supplies the `/` menu description and argument hint; the body is the full persona instructions and ends with `$ARGUMENTS`. When you invoke `/engineering-agents:implementer Fix the auth bug`, Claude Code loads that skill with your task substituted. Skill bodies only enter context when invoked.
 
-3. **Skills** (`.claude/skills/*.md`) — Full persona behavioral instructions, loaded on demand when a command is invoked. Keeping instructions here (rather than inline in command files) follows the progressive disclosure pattern: heavy content only enters context when activated.
-
-4. **Project CLAUDE.md** (per-project, not in this repo) — Each project's own `CLAUDE.md` supplies tech stack, structure, commands, and domain context. This layer is independent of the personas.
+3. **Project CLAUDE.md** (per-project, not in this repo) — Each project's own `CLAUDE.md` supplies tech stack, structure, commands, and domain context. This layer is independent of the personas.
 
 ### Installation
 

@@ -20,10 +20,9 @@ This is a plugin repo, not a project repo. It defines reusable personas that can
 ## Structure
 
 ```
-commands/           ← slim activation stubs (frontmatter + @import + $ARGUMENTS)
-.claude/skills/     ← full persona instructions (loaded on invocation)
-.claude-plugin/     ← plugin manifest
-foundation.md       ← global CLAUDE.md content (copy to ~/.claude/CLAUDE.md)
+skills/<name>/SKILL.md  ← one persona per skill (frontmatter + instructions + $ARGUMENTS)
+.claude-plugin/         ← plugin manifest
+foundation.md           ← global CLAUDE.md content (copy to ~/.claude/CLAUDE.md)
 ```
 
 ## Installation
