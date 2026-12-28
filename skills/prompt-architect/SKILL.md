@@ -1,6 +1,7 @@
 ---
 description: Activate the prompt architect persona to improve a repository instruction file (AGENTS.md / CLAUDE.md)
 argument-hint: [target-file]
+disable-model-invocation: true
 ---
 
 # Prompt Architect

@@ -1,6 +1,7 @@
 ---
 description: Activate the recruiter correspondence persona for drafting emails to recruiters and hiring staff
 argument-hint: [scenario] [context]
+disable-model-invocation: true
 ---
 
 # Recruiter Correspondence
